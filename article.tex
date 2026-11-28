@@ -1,0 +1,502 @@
+% !TEX program = pdflatex
+% Standard Journal Paper Template - For International Journal Submissions
+
+\documentclass[12pt, a4paper]{article} % Journals typically use two-column format
+
+% ============ Basic Packages ============
+\usepackage[UTF8]{ctex}
+\usepackage{geometry}        % Page margins
+\usepackage{times}            % Times New Roman font (common for journals)
+\usepackage{mathptmx}         % Math formulas also use Times font
+\usepackage[scaled]{helvet}   % Sans-serif font
+\usepackage{courier}          % Monospace font
+
+% ============ Page Settings  ============
+\geometry{
+  a4paper,
+  left=2.5cm,
+  right=2.5cm,
+  top=2.5cm,
+  bottom=2.5cm,
+  columnsep=0.8cm            % Space between columns
+}
+
+% ============ Common Journal Packages ============
+\usepackage{graphicx}         % Images
+\usepackage{float}            % Float control
+\usepackage{caption}          % Caption formatting
+\captionsetup[figure]{name=fig.}
+\usepackage{subcaption}       % Subfigures
+\usepackage{amsmath, amssymb} % Math formulas
+\usepackage{bm}               % Bold math symbols
+\usepackage{booktabs}         % Professional tables
+\usepackage{array}            % Table enhancements
+\usepackage{url}              % URL handling
+\usepackage{hyperref}         % Hyperlinks
+\usepackage{cite}             % Reference citation optimization
+\usepackage{lipsum}           % Dummy text (remove before submission)
+\usepackage{cleveref}
+
+
+% ============ Caption Format Settings ============
+\captionsetup{font=small, labelfont=bf} % Figure/table captions: small + bold label
+\setlength{\parindent}{1.5em}    % Paragraph indentation
+\setlength{\parskip}{0pt}        % Paragraph spacing
+
+% ============ Hyperlink Settings ============
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue,
+    bookmarksnumbered=true
+}
+
+% ============ Reference Format Settings ============
+% Journals typically have fixed reference formats
+\clearpage
+\bibliographystyle{ieeetr}    % IEEE format (can be changed to plain, unsrt, alpha, abbrv, apalike, etc.)
+
+% ============ Paper Information ============
+\title{\vspace{-2cm} % Reduce space above title
+       \textbf{Characterization of a large-diameter wafer CMOS pixel senor based on stitching technology}
+       \vspace{1cm}}
+
+
+\date{} % Hide date
+
+% ============ Document Begins ============
+\begin{document}
+
+\maketitle % Generate title
+
+% ---------- Abstract (Full width in two-column format) ----------
+%\twocolumn[
+%\begin{@twocolumnfalse}
+\noindent \textbf{Abstract:} A large-diameter wafer CMOS pixel sensor have been developed for the Circular Electron-Positron Collider (CEPC) experiments. It taped out with 350nm CMOS Image Sensor (CIS) process, and fabricated based on a technology which offered by the CMOS semiconductor industry and called stitching. The senor's area achieve $11*11\ cm^{2}$, that means sensor can be bent naturally and free-standing after thinning. Consequently, it can serve as a tracking detector with a low material budget. This paper presents the verification of sensor's basic functionality, particularly for the stitching technology. Test results using Am-241 and Fe-55 radioactive sources shows that the sensor exhibits a clear position response to the sources, demonstrating the feasibility of using stitching technology in large-diameter CMOS pixel sensor.
+
+\vspace{0.3cm}
+\noindent \textbf{Keywords:} CMOS pixel senor; Stitching technology; Large-diameter wafer;
+%\end{@twocolumnfalse}
+\vspace{0.8cm}
+%]
+
+% ============ Main Content ============
+
+\section{Introduction}
+\label{sec1}
+The discovery of Higgs boson complete the final piece of Standard Model(SM). And as Higgs factory, the Circular Electron-Position Collider(CEPC) aims to precisely measure the properties of Higgs boson, and explores the SM as well as new physica beyond SM. In the CEPC Technical Design Report\cite{cepcTDR}, the frist four layers of vertex detector are designed using pixel sensor with stitching technology.In recent years, stitching-based CMOS pixel sensors have found applications in civil industry and other areas\cite{applications, applications1}.And the application in high-energy physics experiments has been pioneered by the ITS (Inner Tracking System) upgrade of the ALICE experiment\cite{ITS3}. The stitching sensor enables wafer-scale sensor dimensions and, after thinning, can reach a thickness of several tens of micrometers, significantly reducing the material budget of the sensor and thereby suppressing multiple scattering effects of particles in collision events. Moreover, after thinning, the wafer-scale sensor can be rolled into a cylindrical shape. Compared with conventional small-sized chips fabricated without stitching, this feature also provides a better solution for the thermal management of the detector system%Stitching 形式的硅像素传感器在高能物理实验中的应用由ALICE的ITS实验引领，stitching sensor 因为其能够实现晶圆级的sensor尺寸，且在减薄后能达到几十um的厚度，使得能够极大地降低sensor的物质的量，降低对撞实验中粒子的多重散射效应。且晶圆级的sensor减薄后能够卷曲为一个圆筒，相比于非stitching的传统小尺寸芯片，这个特点也能够为探测器系统的散热提供更好的的方案支持。
+
+The schematic of stitching pixel sensor show in \cref{fig:stitching schematic}. During the tape out of conventional pixel sensor, the pixel array and read out electronics are lithographically fabricated as a whole. With stitching technology, however, the sensor is divided into several modules, each of them is fabricated using distinct mask. Then these modules are stitched together and the lithographic is carry out module by module. However, since each module is lithographically patterned and then stitched together, a wafer-scale stitching chip faces the risk that a failure in one local region could render the entire chip inoperable. As a result, the chip yield has become a major challenge for stitching sensors% 当然，由于每个模块是光刻后stitch而成的，因此晶圆级的stitching芯片会面临部分区域故障即导致整个芯片不工作的问题，因此芯片良率也成为stitching芯片的一个大的挑战。
+	\begin{figure}[t]
+	\centering
+	\includegraphics[width=10cm,keepaspectratio]{figs/stitching_tech.pdf}
+	\caption{fig test}
+	\label{fig:stitching schematic}
+	\end{figure}
+
+We designed and successfully taped out a wafer-scale stitching chip. It was fabricated using the XFAB 0.35 µm triple-well process, with an epitaxial layer thickness of 14 µm, a resistivity of approximately 2 kΩ·cm, and four metal layers, in order to evaluate the performance of the wafer-scale stitching chip.%我们设计并成功流片了一款晶圆级的stitching芯片，采用Xfab .35三阱工艺制成，外延层厚度为14um，电阻率~2kΩ，有4层金属层，以验证晶圆级的stitching芯片性能表现。
+%Given the significant advantages of stitching sensors in high-energy physics experiments, the replacement of the inner tracking system (ITS3) of the ALICE experiment at the LHC has adopted the stitching sensor.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=8cm,keepaspectratio]{figs/chip_schematic.pdf}
+\caption{chip diagram}
+\label{fig:chip diagram}
+\end{figure}
+
+This paper presents the characterization of a stitching pixel sensor and the successful implementation of stitching technology. The chip circuit design and TCAD simulation is presented in Section \ref{sec2}. Section \ref{sec3} presents the test system. And using radioactive source to demonstrate the stitching performance is present in Section \ref{sec4}. In Section \ref{sec5}, the conclusion and outlook are provide.
+%background
+...
+\vspace{0.3cm}
+
+%search background;
+%chip argument
+%...
+
+\section{chip design and simulation}
+\label{sec2}
+%what is stitching technology\par
+%circuit design of in-pixel and out-pixel;
+%TCAD simulation
+%Stitching 芯片采用XFAB 0.35$\mu m$工艺,
+Our stitching pixel sensor has been fabricated and test. Its diagram shown in \cref{fig:chip diagram}.%按照位置芯片被划为了top,middle，bottom，left，center以及right各部分，以T，M，B，L，C，R表示。例如ML1表示芯片的中间靠左部分，1为7个子模块的编号。划片后整个晶圆级的芯片面积为11cm*11cm，各部分采用stitching技术共同构成整个芯片。
+The chip is divided into six regions according to position: top, middle, bottom, left, center, and right, denoted as T, M, B, L, C, and R, respectively. For example, ML1 indicates the middle-left portion of the chip, with the digit 1 representing the submodule number among the seven submodules. After dicing, the overall wafer-scale chip has an area of 11 cm × 11 cm, with all regions stitched together to form the complete chip. Pixel array of the chip contains $7\times6$ modules, and each module contains 92 rows and 600 columns of pixels. Total 644 rows $\times$ 3600 columns is designed with both analog and digital readout. The chip is operated in rolling-shutter readout mode, and the readout time is depend on chip main clock，from 129ns/frame to2.02us/frame.
+
+
+For the dimensional design of the chip, we employed TCAD\cite{TCAD} (Technology Computer Aided Design) simulation software to simulate and optimize the pixel geometry, with the goal of improving the signal-to-noise ratio. TCAD models a range of semiconductor properties—including carrier transport and mobility—and solves the governing equations via finite element analysis to extract device parameters such as capacitance and charge collection.
+
+Figure \cref{fig:pixel profile} presents the cross-sectional view of a single pixel. In the simulation, a 3×3 pixel array as show in figure \cref{fig:pixel arrar} was constructed, and the charge collection and pixel capacitance were investigated by varying the footprint (F) and surface (S) areas of the pixels. As summarized in Table \cref{tab:PixelSize}, two sets of dimensions were defined: one with a fixed S value and the other with a fixed F value. TCAD simulations yielded the pixel capacitance, leakage current, and array charge collection, as listed in Table \cref{tab:collection}. The charge collection of the pixel array is found to increase with pixel area, whereas the pixel capacitance and leakage current depend not only on the S and F areas but also on their ratio. The signal-to-noise ratio of the pixel array is defined as:
+%在进行芯片的尺寸参数设计时，我们利用TCAD(Technology Computer Aided Design)仿真软件，对像素的几何参数进行了仿真模拟优化，以获得更好的信噪比。TCAD 软件通过一系列模型来模拟半导体的载流子的输运、迁移率等各种属性，并通过有限元分析的方法去解模型中的特殊方程来获得器件的参数，如电容大小、电荷收集等。
+%
+%如图\cref{fig:pixel profile} 是单个像素的剖面图，在模拟中，我们构建了一个5*5的像素阵列，并通过改变阵列中像素的Footprint(F)与Surface(S)的面积，来研究阵列的电荷收集与像素的电容。如表格\cref{tab:PixelSize} 我们设置了两组不同的尺寸，分别为固定S的值与固定F的值,通过TCAD模拟得到了像素的电容、漏电流以及阵列收集的电荷收集，如表\cref{tab:collection} 所示。可以看出，像素阵列的电荷收集随像素面积的增大而增大，而像素的电容和漏电流则不仅随S和F面积变化而变化，还与其比值有关。我们定义像素阵列的信噪比为：
+\[
+\mathrm{SNR} = \frac{\sum Q_i}{\sqrt{\sum \mathrm{ENC}_i^2}}
+\]
+
+Here,$Q_i$ denotes the charge collected by the fired pixels in the array, and the equivalent noise charge (ENC) represents the noise charge equivalent to the leakage current and capacitance of the corresponding pixel. The SNRs of pixels with different dimensions were thus obtained, as shown in Figure \cref{fig:SNR}. The array SNR is found to be positively correlated with the S/F ratio; for a given S/F ratio, a larger F leads to a higher SNR, and increasing F is more effective than decreasing S in enhancing the SNR. To further explore the dependence of the SNR on the S/F ratio, we extended the ranges of S and F, varying S from 5 to 29 µm² in steps of 3 and the ratio from 0.1 to 0.9, and obtained the SNR versus S/F relationship shown in Figure \cref{fig:SNRvsSF}. The SNR is observed to increase as the S/F ratio decreases, and within this range the pixel geometry S20F200 exhibits the best SNR. Since a further reduction of the ratio would enlarge the F area excessively and compromise the layout of the in-pixel circuitry, a ratio of 0.1 with the S20F200 geometry was adopted as the final choice.
+
+
+%其中$Q_i$为阵列中有信号的像素收集的电荷量，等效噪声电荷ENC为对应像素的漏电流和电容等效的噪声电荷量，得到了不同尺寸像素的信噪比，如图\cref{fig:SNR} 所示。可以看到阵列的信噪比与像素S/F 的值呈现正相关，且在相同的S/F下，F越大信噪比越高，且增大F比减小S的对信噪比的提升更显著。为了进一步探究S/F的值与信噪比的关系，我们扩大了S和F的取值范围，将S值从5到29$um^2$，每隔3取值，比值从0.1到0.9，得到阵列的信噪比与S/F的关系图\cref{fig:SNRvsSF}
+%可以看到信噪比随S/F 值的减小而增大，且在此范围内S20F200的像素几何有着最好的信噪比。而考虑到进一步减小比值会使得F的面积过大而影响像素内部电路的搭建，故选择了0.1的比值和S20F200的像素几何作为结果。
+
+
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=6cm,keepaspectratio]{figs/pixel_profile.png}
+\caption{pixel profile}
+\label{fig:pixel profile}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=10cm,keepaspectratio]{figs/qijian.png}
+\caption{pixel 3by3 array}
+\label{fig:pixel array}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \caption{两组不同的像素几何}
+  \label{tab:collection}
+  \begin{tabular}{|c|c|c|c|c|c|}
+    \hline
+    Surface/$um^2$ & 10 & 10 & 10 & 10 & 10\\
+    \hline
+    Footprint/$um^2$ & 12 & 20 & 50 & 100 & 200\\
+    \hline
+	S/F & 0.8 & 0.5 & 0.2 & 0.1 & 0.05\\
+	\hline
+
+  \end{tabular}
+
+  \vspace{1em}   % 或 \hfill
+
+  \begin{tabular}{|c|c|c|c|c|c|}
+    \hline
+    Surface/$um^2$ & 10 & 20 & 40 & 100 & 160\\
+    \hline
+    Footprint/$um^2$ & 200 & 200 & 200 & 200 & 200\\
+    \hline
+	S/F & 0.05 & 0.1 & 0.2 & 0.5 & 0.8\\
+	\hline
+  \end{tabular}
+\end{table}
+
+%\begin{figure}[t]
+%\centering
+%\includegraphics[width=6cm,keepaspectratio]{figs/pixel_profile.png}
+%\caption{pixel profile}
+%\label{fig:pixel profile}
+%\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \caption{不同尺寸下的模拟参数}
+  \label{tab:PixelPerformance}
+  \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}
+    \hline
+      &S10F12& S10F20 &S10F50 & S10F100 & S10F200 & S20F200 & S40F200 & S100F200 & S160F200\\
+	\hline
+		电容/fF &11.7 &5.9&3.3&2.62&2.41&3.21&4.72&9.56&31.1\\
+	\hline
+		漏电流/pA &0.53&1.09&2.84&4.55&6.69&8.95&11.3&11.3&13.16\\
+	\hline
+		阵列收集电荷/e&262&318&391&451&503&557&613&676&748\\
+	\hline
+
+%
+%    \hline
+%    Footprint/$um^2$ & 12 & 20 & 50 & 100 & 200\\
+%    \hline
+%	S/F & 0.8 & 0.5 & 0.2 & 0.1 & 0.05\\
+%	\hline
+
+
+
+  \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=12cm,keepaspectratio]{figs/SNR.jpg}
+\caption{pixel cluster SNR}
+\label{fig:SNR}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=12cm,keepaspectratio]{figs/SNRvsSF.jpg}
+\caption{SNR VS S/F}
+\label{fig:SNRvsSF}
+\end{figure}
+...
+\vspace{0.3cm}
+
+\section{Basic test}
+\label{sec22}
+
+The chip supports both digital and analog readout. In digital readout mode, it provides the position information of the hit pixels within a frame, whereas in analog readout mode, it reads out the signal amplitude of the pixels in a selected column. Nevertheless, proper operation of the chip relies on the support of its constituent basic modules. This section describes the functions and test results of these basic modules.
+%芯片同时支持数字和模拟读出，数字读出模式下能够提供一帧中着火像素的位置信息，模拟读出模式则能够针对某列像素的信号幅度进行读出。但芯片正常工作还需芯片的各个基础模块为其提供支持。本节介绍芯片中各基础模块的功能与测试结果。
+
+\subsection{short circuit test}
+
+The most fundamental chip test primarily verifies whether a short circuit is present. A probe station is employed to measure the resistance between each set of VDD pads and their corresponding GND pads, thereby determining whether the chip is short-circuited, as illustrated in Figure \cref{fig:probe station}. Preliminary probe station measurements reveal that, of the 12 chips fabricated in total, only 4 are free of short-circuit issues, indicating a rather serious yield problem.
+%最基本的芯片测试。主要测试芯片是否出现短路，采用探针台测量芯片各组VDD pad与其对应的GND pad之间的阻值来进行判断芯片是否短路。如图\cref{fig:probe station} 所示。初步的探针台测试表明，在流片的共计12片芯片中，仅有4片未出现短路问题，良率问题较为严重。
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=8cm,keepaspectratio]{figs/probe_station.jpg}
+\caption{probe station}
+\label{fig:probe station}
+\end{figure}
+
+\subsection{IIC test}
+The chip communicates with the external system via the Inter-Integrated Circuit (IIC) protocol, which is primarily responsible for reading from and writing to the on-chip registers, thereby enabling various control functions such as chip enabling and mode switching. In the test, the default values of all on-chip registers were read and found to match the expected design values. In addition, different control values were written to the registers, and the selection and control of the various chip modes were successfully achieved, as shown in Figure \cref{fig:iic}.
+%芯片通过集成电路总线IIC(Inter-Integrated Circuit)协议实现芯片与外界的通信。它主要负责对芯片内寄存器进行读写操作，以此对芯片进行选通、模式切换等各种功能控制。测试中，读取了芯片内各寄存器的默认值，均为设计的预期值；同时向各寄存器写入不同的控制值，均能正常实现芯片不同模式的选通控制。如图 \cref{fig:iic}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=12cm,keepaspectratio]{figs/iic.png}
+\caption{IIC 通信时序}
+\label{fig:iic}
+\end{figure}
+
+\subsection{PLL test}
+A Phase-Locked Loop (PLL) circuit is implemented in the chip to provide a stable and tunable system clock\cite{PLL}. The PLL is adjusted primarily by varying the values of the control registers M and POST-DIV. In the tests, the PLL frequency was varied, and a clean clock signal was observed at each frequency. One of the PLL output clocks is shown in Figure \cref{fig:pll}.
+
+
+%芯片中设计了锁相环电路PLL(Phase-Locked Loop),用来向芯片提供稳定可调的系统时钟。PLL的调节主要通过改变控制寄存器M与POST-DIV的值来实现。测试中改变不同的PLL频率，可观察到在不同频率下均能输出规整的时钟信号.如图\cref{fig:pll}所示为PLL的输出时钟之一。
+
+\subsection{DAC test}
+A Digital-to-Analog Converter (DAC) module is implemented in the chip to supply stable and adjustable operating currents and voltages. The chip contains two voltage DACs (VDACs) and five current DACs (CDACs). The VDAC is designed to cover an adjustment range of 1.0–1.3 V, and the CDAC ranges are 1–12.8 µA and 0–500 µA. As shown in Figure \cref{fig:dac}, all DAC modules are tunable within the design specifications.
+%芯片内设计了DAC(‌Digital to Analog Converter‌)模块，用来给芯片提供稳定可调节的工作电流和电压。芯片设计有两路电压DAC (VDAC)与5路电流DAC (CDAC)。其中VDAC的设计调节范围在1.0V~1.3V，CDAC的设计调节范围在1uA~12.8uA 和0~500uA。如图 \cref{fig:dac} 所示，DAC模块均在设计预期内可调。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.48\textwidth]{figs/dac.jpg}
+    \hfill
+    \includegraphics[width=0.48\textwidth]{figs/cdac1.jpg}
+    \caption{VDAC1 与CDAC1 测试结果 }
+    \label{fig:dac}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=12cm,keepaspectratio]{figs/pll.png}
+\caption{PLL时钟}
+\label{fig:pll}
+\end{figure}
+
+
+\subsection{comparator test}
+
+A comparator is implemented in the column stage of the pixel chip; in digital output mode, it compares the pixel output with the noise level and generates a binary (zero/one) output to determine whether a pixel is fired. In the tests, however, the comparator failed to produce a correct output, so the digital output mode of the chip did not function properly. Consequently, an off-chip ADC was used to digitize the analog output for subsequent testing and analysis.
+
+...
+\vspace{0.3cm}
+
+
+\section{Test system}
+\label{sec3}
+
+Figure \cref{fig:test_system} show the test system of stitching sensor. It consists of readout electronic at hardware level and data acquisition system. The readout electronic comprises a under test(DUT) board, a transfer board, a Field-Programmable Gate Array (FPGA)board and a personal computer(PC).
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.48\textwidth]{test_system.pdf}
+\vfill
+\vspace{0.3cm}
+\includegraphics[width=0.48\textwidth]{figs/test-system1.JPG}
+\caption{test system}
+\label{fig:test_system}
+\end{figure}
+
+%\begin{figure}[htbp]
+%    \centering
+%    \includegraphics[width=0.48\textwidth]{image1.pdf}
+%    \hfill
+%    \includegraphics[width=0.48\textwidth]{image2.pdf}
+%    \caption{并排图片}
+%\end{figure}
+
+\vspace{0.3cm}
+\noindent\textbf{The DUT board} connects the stitching chip and supports power to the chip.
+
+\vspace{0.3cm}
+\noindent\textbf{The transfer board} contains all test point and a analog-to-digital(ADC) chip
+
+\vspace{0.3cm}
+\noindent\textbf{The FPGA board} config the stitchiing chip and transfer board, and transmits the digital data to PC. 
+
+\vspace{0.3cm}
+\noindent\textbf{The PC} run the data acquisition system.
+
+In the tests, the chip was operated with a 10 MHz clock, and the ADC sampling frequency was 20 MHz. Because the time required for the chip to scan one row is fixed at 16 clock cycles, the waveform of each pixel consists of 32 sampling points after sampling, as shown in Figures \cref{fig:time_sequence} and \cref{fig:pixel_waveform}, which illustrate the timing of the three stages within a pixel and the waveform composed of the 32 sampling points of a pixel, respectively.
+%在测试中芯片的工作时钟为10MHz，ADC的采样频率为20MHZ，而芯片扫描一行的用时固定为16个时钟周期，因此每个像素的波形采样之后便由32个采样点组成，如图\cref{fig:time_sequence}和\cref{fig:pixel_waveform}，代表一个像素内三个阶段的时序和像素32个采样点构成的波形。
+
+%% 此处应放置一示波器 波形采样和ADC采样，展示一个像素的原始的波形和采到的波形。
+%% 介绍单个像素内三个阶段作用，以及再触发时用到的那些点
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=10cm,keepaspectratio]{figs/time_sequence.pdf}
+\caption{pixel time sequence}
+\label{fig:time_sequence}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=12cm,keepaspectratio]{figs/pixel_waveform.pdf}
+\caption{pixel waveform}
+\label{fig:pixel_waveform}
+\end{figure}
+
+\subsection{DAQ software}
+
+The DAQ system employed in the analog tests is a software framework built on C++ and CERN ROOT. It filters and stores the analog output of the chip to disk for subsequent data analysis. The main workflow of the system is illustrated in Figure \cref{fig:DAQ}.
+%模拟测试中用到的DAQ 系统，是一套基于C++ 和CERN ROOT的软件系统。用来将芯片的模拟输出，筛选保存到硬盘内用于数据分析。其主要工作流程如图\cref{fig:DAQ}所示。
+\begin{figure}[ht]
+\centering
+\includegraphics[width=15cm,keepaspectratio]{DAQ_pithy.pdf}
+\caption{DAQ diagram}
+\label{fig:DAQ}
+\end{figure}
+
+The DAQ software relies primarily on two parallel threads: a Read thread for fetching data from the FPGA and a Write thread for filtering and storing the data. During data taking, the Read thread screens the data received from the FPGA, discards incomplete frames with missing data, and writes the complete frames into a ring buffer, i.e., the pipeline, for the Write thread to further filter and save. The Write thread reads a complete frame from the pipeline, applies trigger selection to the frame data, and stores the frames that contain hit pixels.
+%DAQ软件工作主要依靠两个并行运行的线程，分别是用来执行从FPGA读取数据的Read线程和将数据进行筛选保存的write线程。取数时，Read线程对从FPGA发来的数据进行筛选，将不完整有丢失数据的帧去掉，把完整的数据帧放入一个“环形的”内存空间，即pipeline中，供write线程进行筛选和保存。Write线程从pipeline中读取完整的一帧数据，并对该帧的数据进行触发判选，将含有着火像素的帧进行保存。
+
+%对于
+%如何区分每帧，确定一个帧的开头：使用mark信号在DAQ中区分每帧。但mark信号的具体位置并没有精确的设计参考，导致无法精准确定一帧的开头。但是mark信号出现的位置和一帧开始的位置差ΔX是固定的，可以通过观察波形设定一个ΔX，再通过mark的位置来确定每帧的开头。
+%
+%确定每帧开头的原因：数据在传输到PC的过程中，不可避免　会出现丢失数据的情况，尽管丢失率很低，但仍然需要在取数时对每一帧数据的完整性进行检查。将完整的帧进行后续处理，不完整的帧丢掉。
+
+
+
+
+
+
+
+%
+%介绍DAQ软件，如何将传来的数据进行处理，以确保得到的波形是真实可靠的波形。
+%a:数据点连续，丢数率很低，
+%b:将从数据得到的波形与示波器直接观察得到的波形对比
+%
+%介绍从波形 → 该像素的输出，即选择波形中两个阶段的差值作为像素的输出。
+
+
+%\subsection{hardware and  DAQ software}
+
+
+%describe what is signal 
+\vspace{0.3cm}
+
+%How to get and process the analog signal from DAQ...
+
+\section{demonstrate the stitching performance}
+\label{sec4}
+(1)ensure the waveform from DAQ  is correct compared to the original waveform
+%取数波形和示波器的波形做对比和分析，确保得到的波形是正确有效的。
+
+The data read from the FPGA are subject to an integrity check. After the chip's analog signal is sampled by the ADC and then packaged and processed on the FPGA board, counter information and frame header information are appended to each sampling point. Before the data are written into the pipeline, the DAQ program verifies the continuity of the frame numbers between consecutive frames and the continuity of the sampling-point counters, thereby ensuring the integrity of each frame.
+
+The waveforms captured directly with an oscilloscope were compared with those obtained via the DAQ software, and the two agree well. The guarantee that each acquired frame is continuous and free of data loss is embodied in the data-taking logic of the DAQ: each sampling point carries, in addition to its ADC value, counter information. Upon receiving the data, the DAQ software checks the continuity of the counter values and the correctness of the frame length, thereby ensuring that the information of a frame is read out completely.
+
+
+%对于从FPGA读取的数据，对其数据完整性做检查。芯片的模拟信号在通过ADC采样后在FPGA板内进行打包和处理时，会给每个采样点添加counter数信息和帧头信息，在数据被存入pipeline之前，DAQ程序会检查两帧之间帧号的连续性，以及采样点counter数的连续性，以确保每帧数据的完整。
+%直接通过示波器采集到的波形和通过DAQ软件得到的波形做对比，二者是一致的；
+%确保采集到的每帧波形是连续的、没有丢失数据，在DAQ的取数逻辑中得以体现：，每个采样点除了该点的ADC值之外，还会添加counter数等信息，DAQ软件接收到数据后会检查counter数是否连续以及帧长度是否正确进行检查，以保证一帧的信息被完整读取。
+
+(2)How to get pixel output and valid signal from a waveform
+%理解波形，从波形中得到有效的像素输出信息。
+
+The read phase of the pixel waveform corresponds to the stage in which the pixel collects charge and its potential settles to a stable value. At the end of the read phase, the potential has stabilized, so the ADC value can faithfully represent the value at this stage. Likewise, the end of the calib phase faithfully represents the baseline value of the pixel output potential. Subtracting the two is therefore equivalent to performing correlated double sampling within the pixel, which suppresses the effect of noise, and the resulting difference serves as the effective response output of the pixel.
+%像素波形的read阶段代表像素收集电荷并建立稳定电位的阶段，在read阶段末尾其能稳定下来，ADC值能有效表示该阶段的值；同样calib阶段的末尾能有效的表示像素输出电位的基准值，这样二者相减，相当于在像素内部做了相干双采样，减少了噪声的影响，其差值作为该像素的有效响应输出。
+
+Although correlated double sampling is implemented in the in-pixel circuitry to suppress pixel noise, the baseline of the effective pixel output still fluctuates when the chip is kept in the dark without a radioactive source, and this baseline differs from pixel to pixel. To mitigate the effect of these fluctuations and to reliably extract the pixel response to a signal, the chip was placed in a dark environment, and the outputs of one column of pixels were acquired and analyzed over a total of 200,000 frames. The mean and standard deviation of each pixel's output were then used as its baseline. Figure \cref{fig:distribution of one pixel} shows the output distribution of a single pixel in the dark: its output fluctuates between 48 and 56 ADC counts, with a mean of 51.2 and $\sigma$ is 1.2. Accordingly, if the output of this pixel in a given frame satisfies\[V_{signal} > V_{mean} + 8\sigma\]，the pixel is identified as fired.
+%尽管在像素內部的电路中，已经设计了相关双采样的处理降低了像素噪声的扰动，像素有效输出的基准值在避光不加放射源情况下，仍会存在一个波动，且不同像素的输出基准值也各有不同。为了减小这种波动的影响，有效获得像素对于信号的响应输出，我们把芯片置于黑暗环境中，对一列像素的输出进行取数统计，共二十万帧数据，得到每个像素输出的均值和标准差，以此作为基线。图\cref{fig:distribution of one pixel}是单个像素在黑暗环境中输出的分布，如图表示该像素输出在48至56个ADC之间波动，mean值为51.2，$\sigma$为1.2，在此基础上若某帧该像素的输出：
+%\[V_{signal} > V_{mean} + 8\sigma\]，则判断为该像素着火。
+\begin{figure}[ht]
+\centering
+\includegraphics[width=8cm,keepaspectratio]{figs/pixel_baseline.png}
+\caption{distribution of one pixel}
+\label{fig:distribution of one pixel}
+\end{figure}
+
+
+(3)using radioactive source or light make atleast two block respond at same time
+%放射源测试取获数据
+
+Once the firing threshold of each pixel had been determined, an Fe-55 radioactive source was used to examine the actual pixel response and thereby verify the success of the chip stitching. The baseline output of the pixels was first acquired and recorded in a light-tight environment, after which the radioactive source was fixed approximately 5 mm above the chip and data taking was continued. Figure \cref{fig:pixel_hitmap} shows the distribution of firing counts of pixels at different positions along one pixel column in a single data-taking run. The single peak evidently corresponds to the position of the radioactive source, where the firing counts are highest and decrease toward both sides. The logarithmic distribution plot further shows that all pixels in this column have recorded firing events.
+%在确定了每个像素的着火阈值之后，使用铁55放射源来检验像素的实际响应，从而验证芯片的stitching是成功的。首在遮光环境中获得像素的基线输出并记录，随后将放射源固定在芯片上方约5mm位置处持续取数。如图\cref{fig:pixel_hitmap}是一列像素在单次取数中不同位置的像素着火次数的分布。图中单峰的位置显然是放射源放置的位置，像素着火次数最多，两侧像素递减。从对数分布图中也可以看到，该列所有的像素都有着火的记录。
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.48\textwidth]{figs/pixel_hitmap.pdf}
+\hfill
+\includegraphics[width=0.48\textwidth]{figs/pixel_hitmap_log.pdf}
+\caption{图中红色粗虚线表示该列像素中七个模块的分界线，细虚线表示每个模块中不同尺寸的像素的分界。}
+\label{fig:pixel_hitmap}
+\end{figure}
+
+In addition to the Fe radioactive source, an LED was also employed as a light source in the tests, since it can fire multiple pixels simultaneously. A flashing signal was emitted from the LED in a dark environment, and the spatial distribution of the detected firing signals is shown in Figure \cref{fig:LED}. In this frame, the firing pixels are distributed on both sides of the red dashed line, indicating that the two modules joined by stitching function properly. The remaining modules were tested in a similar manner, and all of them respond correctly to the signal after stitching.
+%除了利用铁放射源，我们还使用了LED灯作为源去测试。因为它能同时使多个像素着火。在黑暗环境下使用LED灯发出一个闪烁信号，探测到的着火信号的位置分布如图\cerf{figs/LED.png}所示。能看到在这一帧中，着火像素分布在红色虚线两侧，也就代表经过stitching连接的两个模块正常。其余模块的测试与之类似，stitching后均能正常响应信号。
+\begin{figure}[H]
+\centering
+\includegraphics[width=8cm,keepaspectratio]{figs/LED.png}
+\caption{distribution of LED light}
+\label{fig:LED}
+\end{figure}
+(4)%数据分析和相关问题分析。
+...
+
+
+
+
+
+
+\section{conclusion and outlook}
+\label{sec5}
+
+...
+
+%\begin{figure}[htbp]
+%    \centering
+%    \includegraphics[width=0.48\textwidth]{image1.pdf}
+%    \hfill
+%    \includegraphics[width=0.48\textwidth]{image2.pdf}
+%    \caption{并排图片}
+%\end{figure}
+%(1)取数波形和示波器的波形做对比和分析，确保得到的波形是正确有效的。
+%
+%(2)理解波形，从波形中得到有效的像素输出信息。
+%
+%(3)放射源测试取获数据。
+%
+%(4)数据分析，给出相应的结果图
+%
+%(5)结合设计，对出现的相关问题分析与探讨（扫描顺序颠倒等）
+%
+%(6)综合上述的结果，说明尽管存在部分缺陷，但是芯片不同模块的stitching是成功的。
+
+
+
+% ============ References ============
+\bibliographystyle{ieeetr}
+\bibliography{article}  % Reference ref.bib file
+
+
+
+\end{document}
+
+
+
+
+
+
+
+
+
+
+
+
